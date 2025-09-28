@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CyberPet Demo Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding:32px; background:#f7fbff; color:#111827; }
+    .box { background:#fff; border:1px solid #e2e8f0; padding:18px; border-radius:10px; max-width:720px; margin:auto; }
+    h1 { text-align:center; }
+    .section { margin:14px 0; }
+    a.phishing { color:#b91c1c; font-weight:700; display:inline-block; margin-top:8px; }
+    .pw-row { display:flex; gap:8px; align-items:center; margin-top:8px; }
+    input.demo-password { padding:8px; border-radius:8px; border:1px solid #d1d5db; flex:1; }
+    button.check-password { padding:8px 12px; border-radius:8px; border:1px solid #94a3b8; background:#fff; cursor:pointer; }
+    small { color:#6b7280; display:block; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Website Demo — Fake Social Shop</h1>
+
+
+    <div class="section">
+      <h3>Special Offer</h3>
+      <p>Click here to claim a free gift card (this is a phishing demo link):</p>
+      <a href="http://example.com/fake" class="phishing">🎁 Claim Free Gift Card!</a>
+    </div>
+
+
+    <div class="section">
+      <h3>Create account</h3>
+      <p>Try entering a password below (weak example: <code>123456</code>)</p>
+      <div class="pw-row">
+        <input class="demo-password" placeholder="Type a password" />
+        <button class="check-password">Check Password</button>
+      </div>
+      <small>Leaving the input triggers a check as well.</small>
+    </div>
+
+
+    <div class="section">
+      <h3>Time-on-site demo</h3>
+      <p>Stay on this page for 30 seconds without interacting to see the pet get tired.</p>
+    </div>
+  </div>
+ 
+  <div id="cyberpet-question-modal" style="display:none; position:absolute; background:#fff; border:2px solid #cbd9e6; padding:12px; border-radius:10px; width:220px; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.2);">
+  <p id="cyberpet-question-text"></p>
+  <input id="cyberpet-question-answer" type="text" style="width:90%; padding:4px; margin:6px 0; border-radius:6px; border:1px solid #d1d5db;">
+  <div>
+    <button id="cyberpet-question-submit" class="cyber-btn">Submit</button>
+    <button id="cyberpet-question-cancel" class="cyber-btn">Cancel</button>
+  </div>
+</div>
+
+
+  <script>
+    // The page's own handler to make the "Check Password" button work
+    // (the content script intercepts by listening to the button clicks)
+    document.addEventListener('click', function(e){
+      const t = e.target;
+      if (t.matches && t.matches('button.check-password')) {
+        // normal page behavior: just show a tiny message (not needed)
+        const input = document.querySelector('.demo-password');
+        if (input) {
+          const pw = input.value || '';
+          alert('Password checked (demo): ' + (pw ? pw : '<empty>'));
+        }
+      }
+    }, false);
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
